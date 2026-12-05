@@ -156,7 +156,9 @@ class Netmatch(Node2D):
 		"""Stop play and show `text`. The main menu follows once it has been up long enough to read."""
 		self._result_text = text
 		self._log(f"match result: {text}")
-		self._rollback.stop()
+		# not stop(): the opponent may still be missing our inputs for the frames up to this one,
+		# and can only reach the same result once it has them
+		self._rollback.finish()
 		self.get_node("HealthHud").get_pyscript().show_result(text)
 
 	def _leave(self, reason: str, notice: str | None = None) -> None:

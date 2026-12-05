@@ -1,6 +1,8 @@
 from py4godot.classes import gdclass
 from py4godot.classes.Node2D import Node2D
 
+from net.protocol import DEFAULT_PORT
+
 GAME_SCENE = "res://Assets/game_scene.tscn"
 MENU_SCENE = "res://Assets/main_menu.tscn"
 
@@ -17,17 +19,17 @@ def set_menu_notice(text: str) -> None:
 class Mainmenu(Node2D):
 	"""Main menu. Start game queues the player on the server, which opens the game scene once it has made a match.
 
-	The connection belongs to the Network autoload (net/network.tscn), so it stays up when
-	this scene is replaced by the game scene.
+	The game is only ever a client: the server is a separate program (net/dedicated_server.py)
+	that both players connect to. The connection belongs to the Network autoload
+	(net/network.tscn), so it stays up when this scene is replaced by the game scene.
 	"""
 
-	# address of the server to queue on. Leave empty to host it, or to use one already running on this machine
-	join_address: str = ""
+	# where the dedicated server runs. The default is one on this machine
+	server_address: str = "127.0.0.1"
+	server_port: int = DEFAULT_PORT
 
 	def _ready(self) -> None:
-		network = self.get_node("/root/Network")
-		self._server = network.get_node("NetServer").get_pyscript()
-		self._client = network.get_node("NetClient").get_pyscript()
+		self._client = self.get_node("/root/Network/NetClient").get_pyscript()
 		self._start_button = self.get_node("Startgame")
 		self._status = self.get_node("Status")
 		self._start_button.pressed.connect(self._on_start_pressed)
@@ -53,14 +55,8 @@ class Mainmenu(Node2D):
 	def _on_start_pressed(self) -> None:
 		# one request at a time: the button comes back if the server cannot be reached or is lost
 		self._start_button.disabled = True
-		host = self.join_address
-		if not host:
-			# no room for a second server on this machine means one is already running here: use it
-			if not self._server.is_running():
-				self._server.start()
-			host = "127.0.0.1"
-		self._show(f"Connecting to {host}:{self._server.port}...")
-		self._client.connect_to_server(host, self._server.port)
+		self._show(f"Connecting to {self.server_address}:{self.server_port}...")
+		self._client.connect_to_server(self.server_address, self.server_port)
 
 	def _on_connected_to_server(self, peer_id: int) -> None:
 		self._client.queue_for_match()

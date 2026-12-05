@@ -1,13 +1,15 @@
 """Manual smoke test for net_rollback.
 
-Run rollback_test.tscn in two game instances on the same machine, like net_test.tscn. The two
-play a tiny scripted game against each other. Each prints the game state every 120 frames, once
-both players' real inputs for that frame are in. The frame, positions and checksum must be the
-same in both instances; the rollback counts differ.
+Start the dedicated server on this machine and run rollback_test.tscn in two game instances,
+like net_test.tscn. The two play a tiny scripted game against each other through the server.
+Each prints the game state every 120 frames, once both players' real inputs for that frame are
+in. The frame, positions and checksum must be the same in both instances; the rollback counts
+differ.
 """
 from py4godot.classes import gdclass
 from py4godot.classes.Node import Node
 
+from net.protocol import DEFAULT_PORT
 from net.rollback import RollbackGame
 
 REPORT_INTERVAL = 120  # frames
@@ -52,7 +54,6 @@ class _TestGame(RollbackGame):
 @gdclass
 class rollback_test(Node):
 	def _ready(self) -> None:
-		server = self.get_node("NetServer").get_pyscript()
 		self._client = self.get_node("NetClient").get_pyscript()
 		self._rollback = self.get_node("NetRollback").get_pyscript()
 		self._game = None
@@ -61,9 +62,8 @@ class rollback_test(Node):
 		self._client.peer_connected.connect(self._on_peer_connected)
 		self._rollback.session_stopped.connect(self._on_session_stopped)
 
-		self._role = "host" if server.start() else "guest"
-		self._log(f"connecting to 127.0.0.1:{server.port}")
-		self._client.connect_to_server("127.0.0.1", server.port)
+		self._log(f"connecting to 127.0.0.1:{DEFAULT_PORT}")
+		self._client.connect_to_server("127.0.0.1", DEFAULT_PORT)
 
 	def _physics_process(self, delta: float) -> None:
 		session = self._rollback.session
@@ -75,7 +75,8 @@ class rollback_test(Node):
 			self._next_report += REPORT_INTERVAL
 
 	def _log(self, text: str) -> None:
-		print(f"[rollback_test {self._role}] {text}")
+		# peer 0 until the server has given this instance its id
+		print(f"[rollback_test peer {self._client.get_peer_id()}] {text}")
 
 	def _on_connection_failed(self, reason: str) -> None:
 		self._log(f"connection failed: {reason}")

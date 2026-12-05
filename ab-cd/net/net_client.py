@@ -1,4 +1,7 @@
-"""Godot node that connects to a net_server and exchanges messages with the other clients.
+"""Godot node that connects to the dedicated server and exchanges messages with the other clients.
+
+This is the game's whole share of the network: it never listens for connections itself. The
+server (net/dedicated_server.py) runs on its own and relays every message between the clients.
 
 The server also makes the matches: queue_for_match() puts this client in its queue,
 `match_found` names the opponent, and after both have called ready_for_match() each gets
@@ -6,6 +9,10 @@ The server also makes the matches: queue_for_match() puts this client in its que
 
 Payloads are raw, non-empty bytes. `message_received` delivers them as a PackedByteArray; turn
 that back into Python bytes with `bytes(data.get_memory_view())`.
+
+The connection is UDP. Everything about peers and matches is delivered reliably and in order,
+but a payload travels in a single datagram: it can be at most net.protocol.MAX_PAYLOAD_SIZE
+bytes, and it may get lost, arrive twice or arrive after one that was sent later.
 """
 from py4godot.classes import gdclass
 from py4godot.classes.Node import Node
@@ -13,7 +20,7 @@ from py4godot.classes.core import PackedByteArray
 from py4godot.signals import SignalArg, signal
 
 from net.protocol import BROADCAST, DEFAULT_PORT
-from net.tcp_client import TcpClient
+from net.udp_client import UdpClient
 
 
 @gdclass
@@ -29,7 +36,7 @@ class net_client(Node):
 
 	def __init__(self):
 		super().__init__()
-		self._client = TcpClient()
+		self._client = UdpClient()
 
 	def connect_to_server(self, host: str, port: int = DEFAULT_PORT) -> None:
 		"""Start connecting. Answers with connected_to_server or connection_failed."""
@@ -63,7 +70,7 @@ class net_client(Node):
 		return self._client.ready()
 
 	def send(self, data: bytes | PackedByteArray, to_peer: int = BROADCAST) -> bool:
-		"""Send non-empty data to one peer, or to every other peer by default.
+		"""Send non-empty data to one peer, or to every other peer by default. It is sent once and may not arrive.
 
 		Returns False while not connected. Raises ValueError for empty or oversized data.
 		"""
@@ -73,7 +80,7 @@ class net_client(Node):
 		return self._client.send(data, to_peer)
 
 	def _physics_process(self, delta: float) -> None:
-		# TcpClient event names are the names of this node's signals.
+		# UdpClient event names are the names of this node's signals.
 		for name, *args in self._client.poll():
 			if name == "message_received":
 				# Signals cannot carry Python bytes (emitting them crashes the engine).
