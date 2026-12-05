@@ -1,0 +1,778 @@
+[gd_scene format=3 uid="uid://dgsd6rspe16rw"]
+
+[ext_resource type="Texture2D" uid="uid://c68qhkq1222be" path="res://Assets/Sprites/testscene.png" id="1_gygdn"]
+[ext_resource type="Texture2D" uid="uid://cnnhrhialew7d" path="res://Assets/Sprites/Player1.png" id="2_ldnbg"]
+[ext_resource type="Script" path="res://Assets/Scripts/Playercontroller.py" id="3_o1cyg"]
+[ext_resource type="Texture2D" uid="uid://jrg81edcnxxw" path="res://Assets/Sprites/Player2.png" id="4_jr632"]
+[ext_resource type="Script" path="res://Assets/Scripts/Inputmanager.py" id="5_hdo38"]
+[ext_resource type="Script" path="res://Assets/Scripts/Hurtbox.py" id="6_hurtb"]
+[ext_resource type="Script" path="res://Assets/Scripts/Hitbox.py" id="7_hitbx"]
+[ext_resource type="Script" path="res://Assets/Scripts/Nullbox.py" id="8_nullb"]
+[ext_resource type="Script" path="res://Assets/Scripts/Localmatch.py" id="9_local"]
+[ext_resource type="PackedScene" path="res://Assets/health_hud.tscn" id="13_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
+size = Vector2(4, 612)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_right"]
+size = Vector2(5, 612)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(792, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_bottom"]
+size = Vector2(792, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 32.06244
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_guard"]
+radius = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dashnull"]
+radius = 36.0
+
+[node name="Testscene" type="Node2D" unique_id=1731486685]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+clip_children = 0
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+script = ExtResource("9_local")
+
+[node name="Arena" type="StaticBody2D" parent="." unique_id=1177642659]
+position = Vector2(567, 327)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Arena" unique_id=478382639]
+position = Vector2(-1, 0)
+texture = ExtResource("1_gygdn")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Arena" unique_id=553936375]
+position = Vector2(-395, 0)
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="WallRight" type="CollisionShape2D" parent="Arena" unique_id=373495197]
+position = Vector2(392.5, 0)
+shape = SubResource("RectangleShape2D_wall_right")
+
+[node name="WallTop" type="CollisionShape2D" parent="Arena" unique_id=1549472327]
+position = Vector2(-1, -303.5)
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="WallBottom" type="CollisionShape2D" parent="Arena" unique_id=406825092]
+position = Vector2(-1, 303)
+shape = SubResource("RectangleShape2D_wall_bottom")
+
+[node name="Playermain" type="CharacterBody2D" parent="." unique_id=1982363552]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(567, 431)
+rotation = 0.0
+scale = Vector2(1.5, 1.5)
+skew = 0.0
+disable_mode = 0
+collision_layer = 0
+collision_mask = 2
+collision_priority = 1.0
+input_pickable = false
+motion_mode = 1
+up_direction = Vector2(0, -1)
+velocity = Vector2(0, 0)
+slide_on_ceiling = true
+max_slides = 4
+wall_min_slide_angle = 0.2617994
+floor_stop_on_slope = true
+floor_constant_speed = false
+floor_block_on_wall = true
+floor_max_angle = 0.7853982
+floor_snap_length = 1.0
+platform_on_leave = 0
+platform_floor_layers = 4294967295
+platform_wall_layers = 0
+safe_margin = 0.08
+script = ExtResource("3_o1cyg")
+max_speed = 300.0
+acceleration = 600.0
+friction = 900.0
+slowdown_radius = 120.0
+stop_distance = 4.0
+sweep_duration = 0.2
+guard_duration = 0.6
+dash_speed = 900.0
+dash_duration = 0.25
+max_health = 150.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Playermain" unique_id=1407158039]
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("2_ldnbg")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="Playermain" unique_id=1827358591]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Hurtbox" type="Area2D" parent="Playermain" unique_id=508659087]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 0
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("6_hurtb")
+active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playermain/Hurtbox" unique_id=621550320]
+shape = SubResource("CircleShape2D_body")
+
+[node name="SweepHitbox" type="Area2D" parent="Playermain" unique_id=1195468984]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 0
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("7_hitbx")
+damage = 10.0
+priority = 0
+active = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Playermain/SweepHitbox" unique_id=2024625393]
+polygon = PackedVector2Array(0, 0, 107.25, -89.99, 121.24, -70, 131.56, -47.88, 137.87, -24.31, 140, 0, 137.87, 24.31, 131.56, 47.88, 121.24, 70, 107.25, 89.99)
+
+[node name="GuardNullbox" type="Area2D" parent="Playermain" unique_id=269958643]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 1
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("8_nullb")
+priority = 1
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playermain/GuardNullbox" unique_id=1427244756]
+shape = SubResource("CircleShape2D_guard")
+
+[node name="DashHitbox" type="Area2D" parent="Playermain" unique_id=2074784274]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 1
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("7_hitbx")
+damage = 10.0
+priority = 1
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playermain/DashHitbox" unique_id=1518973295]
+shape = SubResource("CircleShape2D_body")
+
+[node name="DashNullbox" type="Area2D" parent="Playermain" unique_id=527747929]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 0
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("8_nullb")
+priority = 0
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Playermain/DashNullbox" unique_id=1368904994]
+shape = SubResource("CircleShape2D_dashnull")
+
+[node name="PlayerOpponent" type="CharacterBody2D" parent="." unique_id=2016095318]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(566.99994, 208.99998)
+rotation = 0.0
+scale = Vector2(1.5, 1.5)
+skew = 0.0
+disable_mode = 0
+collision_layer = 0
+collision_mask = 2
+collision_priority = 1.0
+input_pickable = false
+motion_mode = 1
+up_direction = Vector2(0, -1)
+velocity = Vector2(0, 0)
+slide_on_ceiling = true
+max_slides = 4
+wall_min_slide_angle = 0.2617994
+floor_stop_on_slope = true
+floor_constant_speed = false
+floor_block_on_wall = true
+floor_max_angle = 0.7853982
+floor_snap_length = 1.0
+platform_on_leave = 0
+platform_floor_layers = 4294967295
+platform_wall_layers = 0
+safe_margin = 0.08
+script = ExtResource("3_o1cyg")
+max_speed = 300.0
+acceleration = 600.0
+friction = 900.0
+slowdown_radius = 120.0
+stop_distance = 4.0
+sweep_duration = 0.2
+guard_duration = 0.6
+dash_speed = 900.0
+dash_duration = 0.25
+max_health = 150.0
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerOpponent" unique_id=1622626477]
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("4_jr632")
+
+[node name="BodyCollision" type="CollisionShape2D" parent="PlayerOpponent" unique_id=1479712047]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Hurtbox" type="Area2D" parent="PlayerOpponent" unique_id=2024413902]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 0
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("6_hurtb")
+active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerOpponent/Hurtbox" unique_id=366763053]
+shape = SubResource("CircleShape2D_body")
+
+[node name="SweepHitbox" type="Area2D" parent="PlayerOpponent" unique_id=1690688855]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 0
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("7_hitbx")
+damage = 10.0
+priority = 0
+active = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerOpponent/SweepHitbox" unique_id=1997831903]
+polygon = PackedVector2Array(0, 0, 107.25, -89.99, 121.24, -70, 131.56, -47.88, 137.87, -24.31, 140, 0, 137.87, 24.31, 131.56, 47.88, 121.24, 70, 107.25, 89.99)
+
+[node name="GuardNullbox" type="Area2D" parent="PlayerOpponent" unique_id=1968665943]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 1
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("8_nullb")
+priority = 1
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerOpponent/GuardNullbox" unique_id=829232219]
+shape = SubResource("CircleShape2D_guard")
+
+[node name="DashHitbox" type="Area2D" parent="PlayerOpponent" unique_id=1057648178]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 1
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("7_hitbx")
+damage = 10.0
+priority = 1
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerOpponent/DashHitbox" unique_id=449791900]
+shape = SubResource("CircleShape2D_body")
+
+[node name="DashNullbox" type="Area2D" parent="PlayerOpponent" unique_id=1869563006]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+use_parent_material = false
+position = Vector2(0, 0)
+rotation = 0.0
+scale = Vector2(1, 1)
+skew = 0.0
+disable_mode = 0
+collision_layer = 1
+collision_mask = 1
+collision_priority = 1.0
+input_pickable = true
+monitoring = true
+monitorable = true
+priority = 0
+gravity_space_override = 0
+gravity_point = false
+gravity_point_unit_distance = 0.0
+gravity_point_center = Vector2(0, 1)
+gravity_direction = Vector2(0, 1)
+gravity = 980.0
+linear_damp_space_override = 0
+linear_damp = 0.1
+angular_damp_space_override = 0
+angular_damp = 1.0
+audio_bus_override = false
+audio_bus_name = &"Master"
+script = ExtResource("8_nullb")
+priority = 0
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerOpponent/DashNullbox" unique_id=757716322]
+shape = SubResource("CircleShape2D_dashnull")
+
+[node name="Inputmanager" type="Node" parent="." unique_id=1985251358]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+script = ExtResource("5_hdo38")
+
+[node name="HealthHud" parent="." unique_id=188164984 instance=ExtResource("13_hud")]

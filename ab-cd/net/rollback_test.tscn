@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://net/rollback_test.py" id="1"]
+[ext_resource type="Script" path="res://net/net_server.py" id="2"]
+[ext_resource type="Script" path="res://net/net_client.py" id="3"]
+[ext_resource type="Script" path="res://net/net_rollback.py" id="4"]
+
+[node name="RollbackTest" type="Node"]
+script = ExtResource("1")
+
+[node name="NetServer" type="Node" parent="."]
+script = ExtResource("2")
+bind_address = "127.0.0.1"
+
+[node name="NetClient" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="NetRollback" type="Node" parent="."]
+script = ExtResource("4")

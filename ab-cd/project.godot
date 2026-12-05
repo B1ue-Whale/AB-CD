@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="AB/CD"
+run/main_scene="uid://clc6wsj7t35wl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Network="*res://net/network.tscn"
 
 [display]
 

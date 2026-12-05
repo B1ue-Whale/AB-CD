@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://clc6wsj7t35wl"]
+
+[ext_resource type="Texture2D" uid="uid://bsknwrmr4iv54" path="res://Assets/Sprites/Main menu.png" id="1_8bb2n"]
+[ext_resource type="Texture2D" uid="uid://bcm8sukuurf4p" path="res://Assets/Start game.png" id="2_sqfmn"]
+[ext_resource type="Texture2D" uid="uid://6b41wwd7xaky" path="res://Assets/Exit game.png" id="3_7yqf0"]
+[ext_resource type="Script" path="res://Assets/Scripts/Mainmenu.py" id="4_mmenu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g4v7s"]
+
+[node name="Main menu" type="Node2D" unique_id=1993024478]
+script = ExtResource("4_mmenu")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=391822075]
+position = Vector2(569, 310)
+scale = Vector2(2.6000013, 2.4073412)
+texture = ExtResource("1_8bb2n")
+
+[node name="Startgame" type="Button" parent="." unique_id=1738086753]
+offset_left = 365.0
+offset_top = 323.0
+offset_right = 677.0
+offset_bottom = 422.0
+icon = SubResource("CompressedTexture2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Startgame" unique_id=1458036609]
+position = Vector2(164, 52)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_sqfmn")
+
+[node name="Status" type="Label" parent="."]
+offset_left = 221.0
+offset_top = 428.0
+offset_right = 821.0
+offset_bottom = 474.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exitgame" type="Button" parent="." unique_id=766129640]
+offset_left = 366.0
+offset_top = 480.0
+offset_right = 678.0
+offset_bottom = 579.0
+icon = SubResource("CompressedTexture2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Exitgame" unique_id=382425027]
+position = Vector2(165, 51)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_7yqf0")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://net/net_server.py" id="1"]
+[ext_resource type="Script" path="res://net/net_client.py" id="2"]
+
+[node name="Network" type="Node"]
+
+[node name="NetServer" type="Node" parent="."]
+script = ExtResource("1")
+max_peers = 16
+
+[node name="NetClient" type="Node" parent="."]
+script = ExtResource("2")
